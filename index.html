@@ -385,7 +385,7 @@ dialog::backdrop{background:rgba(10,20,30,.45)}
 #btnTheme.spin{animation:spin .45s ease}
 @media print{
   @page{ margin:10mm }
-  .top .actions,.zoombar,dialog,.qrbig,.evpanel,.del,.add,.phases,#btnMenu,[data-act="check"]{display:none !important}
+  .top .actions,.zoombar,dialog,.qrbig,.evpanel,.del,.add,.phases,#btnMenu,[data-act="check"],.grab{display:none !important}
   body{background:#fff;padding:0;display:block;height:auto}
   .top{padding-block:0 6px}
   .top .proj input{border-color:transparent;padding-left:0}
@@ -486,7 +486,7 @@ const DIR = {
 const LS = 'qfd.werkstatt.state';
 
 let DOC, S, brush = null, painting = false, edit = null;
-const STAGES = ['Kundenanforderungen','Qualitätsmerkmale','Funktionen','Konstruktionsmerkmale','Prozessmerkmale'];
+const STAGES = ['Kundenanforderungen','Qualitätsmerkmale','Funktionsmerkmale','Konstruktionsmerkmale','Prozessmerkmale'];
 const SHORT  = ['Kunde','Qualität','Funktion','Konstruktion','Prozess'];
 const MAXPH = STAGES.length - 1;
 const house = $('#house'), stage = $('#stage'), zoomer = $('#zoomer'), zPct = $('#zPct');
