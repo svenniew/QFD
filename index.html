@@ -178,9 +178,9 @@ td.dir .sy{width:19px;height:19px}
 .hoq th.cmp-title{text-align:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .hoq td.how-h{position:relative}
 .del.col{position:absolute;top:3px;left:50%;transform:translateX(-50%)}
-.grab{color:var(--muted);opacity:.45;cursor:grab;user-select:none;touch-action:none;font-size:15px;line-height:1;
-  padding:2px 3px;border-radius:5px;flex:none}
-.grab.col{position:absolute;bottom:3px;left:50%;transform:translateX(-50%) rotate(90deg)}
+.grab{color:var(--muted);opacity:.5;cursor:grab;user-select:none;touch-action:none;font-size:17px;line-height:1;
+  padding:4px 5px;border-radius:5px;flex:none;position:relative;z-index:2}
+.grab.col{position:absolute;bottom:0;left:50%;transform:translateX(-50%) rotate(90deg);padding:5px 7px}
 @media (hover:hover){ .grab:hover{opacity:1;background:var(--accent-soft);color:var(--accent)} }
 .grab.on{opacity:1;color:var(--accent);cursor:grabbing}
 .hoq td.dropL{box-shadow:inset 3px 0 0 var(--accent)}
@@ -208,6 +208,9 @@ body.dragging{cursor:grabbing}
 .hoq th.wie .sub{font-family:var(--fb);font-weight:normal;font-size:12px;color:var(--muted);margin-left:8px}
 .hoq .r-whead th.lbl{font-weight:600;color:var(--ink)}
 .hoq th.cmp-title{background:var(--surface);border:1px solid var(--line2);border-bottom:none;text-align:center}
+.hoq th.cmp-title.nocmp{border-bottom:1px solid var(--line2)}
+.hoq .r-dir td.dir,.hoq .r-dir .lbox{border-top:1px solid var(--line2)}
+.hoq .r-dir .lbox{line-height:30px}
 .what{display:flex;align-items:center;gap:4px;padding:3px 4px 3px 8px;width:100%}
 .hoq td.wgt.fixed{font-family:var(--fd);font-weight:600;font-size:var(--fs-val);color:var(--muted);background:var(--surface2)}
 .ht.ro{color:var(--muted)}
@@ -381,8 +384,8 @@ dialog::backdrop{background:rgba(10,20,30,.45)}
 @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 #btnTheme.spin{animation:spin .45s ease}
 @media print{
-  @page{ size:landscape; margin:10mm }
-  .top .actions,.zoombar,dialog,.qrbig,.evpanel,.del,.add,.phases{display:none !important}
+  @page{ margin:10mm }
+  .top .actions,.zoombar,dialog,.qrbig,.evpanel,.del,.add,.phases,#btnMenu,[data-act="check"]{display:none !important}
   body{background:#fff;padding:0;display:block;height:auto}
   .top{padding-block:0 6px}
   .top .proj input{border-color:transparent;padding-left:0}
@@ -568,7 +571,7 @@ function render(){
   /* WIE-Block: Dach + Optimierung + Merkmale */
   h += `<tr class="r-roof"><td class="addc" colspan="2"></td>${gapC}<td colspan="${nc}">${n>=2?roofSvg(n):'<div class="roof-empty"></div>'}</td>`
      + `<td class="addc roofleg" colspan="${cc+2}"><div class="leg rleg"><b style="margin-left:-52px">Korrelation:</b><span style="margin-left:-38px"><i class="p">++</i> = stark positiv</span><span style="margin-left:-24px"><i class="p">+</i> = positiv</span><span style="margin-left:-10px"><i class="n">−</i> = negativ</span><span style="margin-left:4px"><i class="n">−−</i> = stark negativ</span></div></td></tr>`;
-  h += `<tr class="r-dir"><th class="lbl free tight" colspan="3"><span class="lbox">Optimierung</span></th>${hows((x,j)=>`<td class="cell dir${fst(j)}" data-cell="dir" data-j="${j}" title="${DIRN[x.dir]}">${DIR[x.dir]}</td>`)}${ph}${gapC}<th class="lbl cmp-title" colspan="${c>=2 ? cc : cc+1}">Wettbewerb</th>${c>=2 ? gapC : ''}</tr>`;
+  h += `<tr class="r-dir"><th class="lbl free tight" colspan="3"><span class="lbox">Optimierung</span></th>${hows((x,j)=>`<td class="cell dir${fst(j)}" data-cell="dir" data-j="${j}" title="${DIRN[x.dir]}">${DIR[x.dir]}</td>`)}${ph}${gapC}<th class="lbl cmp-title${c ? '' : ' nocmp'}" colspan="${c>=2 ? cc : cc+1}">Wettbewerb</th>${c>=2 ? gapC : ''}</tr>`;
   h += `<tr class="r-how"><th class="lbl free tight wie" colspan="3"><span class="lbox wiebox">WIE?<span class="sub">${STAGES[DOC.active+1]}</span></span></th>`
      + hows((x,j)=>`<td class="cell how-h${fst(j)}" data-cell="how" data-j="${j}"><button class="del col" type="button" tabindex="-1" data-act="delHow" data-j="${j}" title="Spalte löschen">×</button><span class="grab col" data-grab="how" data-j="${j}" title="Verschieben">∷</span><span class="vt" contenteditable="true" spellcheck="false" data-hown="${j}">${esc(x.name)}</span></td>`)
      + (n ? '' : '<td class="ph"></td>')
@@ -592,7 +595,7 @@ function render(){
      + `<td class="addc"></td><td class="addc leg-m" colspan="${nc}"><span class="leg">${REL[9]} = 9<i>·</i>${REL[3]} = 3<i>·</i>${REL[1]} = 1</span></td>`
      + `<td class="addc" colspan="${cc + 2}"></td></tr>`;
   /* Fußtabelle: Labels rahmenlos, Zellen nur unter den Merkmalen */
-  h += `<tr class="r-tgt"><th class="lbl free tight tg" colspan="3"><span class="fbox tbox">Zielwert</span></th>${hows((x,j)=>`<td class="cell tgt" data-cell="how" data-j="${j}"><span class="vt small" contenteditable="true" spellcheck="false" data-howt="${j}">${esc(x.target.replace(/^(≥|≤|=|>=|<=)s*/,''))}</span><button class="rot" type="button" tabindex="-1" data-act="rotTgt" data-j="${j}" title="≥ / ≤ / =">${pfxOf(x.target).trim()||'·'}</button></td>`)}${ph}${gapC}${gapR}</tr>`;
+  h += `<tr class="r-tgt"><th class="lbl free tight tg" colspan="3"><span class="fbox tbox">Zielwert</span></th>${hows((x,j)=>`<td class="cell tgt${fst(j)}" data-cell="how" data-j="${j}"><span class="vt small" contenteditable="true" spellcheck="false" data-howt="${j}">${esc(x.target.replace(/^(≥|≤|=|>=|<=)s*/,''))}</span><button class="rot" type="button" tabindex="-1" data-act="rotTgt" data-j="${j}" title="≥ / ≤ / =">${pfxOf(x.target).trim()||'·'}</button></td>`)}${ph}${gapC}${gapR}</tr>`;
   h += `<tr class="r-calc abs"><th class="lbl free tight" colspan="3"><span class="fbox">Bedeutung</span></th>`
      + hows((x,j)=>`<td class="impc" data-absc="${j}"><input type="text" inputmode="numeric" class="imp" data-abs="${j}" value="${esc(S.imp && S.imp[j]!=null ? String(S.imp[j]) : '')}" autocomplete="off"></td>`)
      + `${ph}${gapC}<td class="addc chk" colspan="${cc+1}"><button class="btn mini" type="button" tabindex="-1" data-act="check" title="Eingaben prüfen">✓</button></td></tr>`;
@@ -1187,9 +1190,12 @@ dlg.addEventListener('click', e=>{ if(e.target===dlg) dlg.close(); });
 dlg.addEventListener('close', layout);
 
 /* Druck: `zoom` statt `transform` – nur so berechnet der Browser die Seitenumbrüche mit */
-function printFit(){                                 /* A4 quer, 10 mm Rand, minus Kopfzeile */
+const pageStyle = document.head.appendChild(document.createElement('style'));
+function printFit(){                                 /* A4 hoch oder quer, 10 mm Rand, minus Kopfzeile */
   measure(); if(!natW) return;
-  house.style.zoom = Math.min((1040-4)/natW, (700-48)/natH, 1);
+  const quer = Math.min((1040-4)/natW, (700-48)/natH), hoch = Math.min((712-4)/natW, (1040-48)/natH);
+  pageStyle.textContent = `@page{ size:A4 ${hoch > quer ? 'portrait' : 'landscape'}; margin:10mm }`;
+  house.style.zoom = Math.min(Math.max(quer, hoch), 1);
 }
 function printRestore(){ house.style.zoom = ''; }
 window.addEventListener('beforeprint', printFit);
@@ -1416,13 +1422,14 @@ function clearDrop(){ house.querySelectorAll('.dropL,.dropR,.dropT,.dropB').forE
 house.addEventListener('pointerdown', e=>{
   const g = e.target.closest('[data-grab]'); if(!g) return;
   e.preventDefault(); e.stopPropagation();
+  endDrag();
   const kind = g.dataset.grab;
   if(kind==='what' && DOC.active) return;            /* abgeleitete Zeilen nicht umordnen */
   drag = {kind, from: kind==='what' ? +g.dataset.i : +g.dataset.j, to: null, el: g};
   g.classList.add('on'); document.body.classList.add('dragging');
   g.setPointerCapture?.(e.pointerId);
 });
-house.addEventListener('pointermove', e=>{
+document.addEventListener('pointermove', e=>{
   if(!drag) return;
   const el = document.elementFromPoint(e.clientX, e.clientY);
   const cell = el && el.closest('td[data-i],td[data-j]'); clearDrop();
@@ -1451,8 +1458,9 @@ function endDrag(){
   if(!d.after && to > d.from) to = Math.max(to-1, 0);
   if(d.kind==='what') moveWhat(d.from, to); else moveHow(d.from, to);
 }
-house.addEventListener('pointerup', endDrag);
-house.addEventListener('pointercancel', endDrag);
+document.addEventListener('pointerup', endDrag);
+document.addEventListener('pointercancel', endDrag);
+window.addEventListener('blur', endDrag);
 
 /* ---------- Phasen ---------- */
 function renderPhases(){
