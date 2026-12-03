@@ -597,8 +597,8 @@ function render(){
   /* Fußtabelle: Labels rahmenlos, Zellen nur unter den Merkmalen */
   h += `<tr class="r-tgt"><th class="lbl free tight tg" colspan="3"><span class="fbox tbox">Zielwert</span></th>${hows((x,j)=>`<td class="cell tgt${fst(j)}" data-cell="how" data-j="${j}"><span class="vt small" contenteditable="true" spellcheck="false" data-howt="${j}">${esc(x.target.replace(/^(≥|≤|=|>=|<=)s*/,''))}</span><button class="rot" type="button" tabindex="-1" data-act="rotTgt" data-j="${j}" title="≥ / ≤ / =">${pfxOf(x.target).trim()||'·'}</button></td>`)}${ph}${gapC}${gapR}</tr>`;
   h += `<tr class="r-calc abs"><th class="lbl free tight" colspan="3"><span class="fbox">Bedeutung</span></th>`
-     + hows((x,j)=>`<td class="impc" data-absc="${j}"><input type="text" inputmode="numeric" class="imp" data-abs="${j}" value="${esc(S.imp && S.imp[j]!=null ? String(S.imp[j]) : '')}" autocomplete="off"></td>`)
-     + `${ph}${gapC}<td class="addc chk" colspan="${cc+1}"><button class="btn mini" type="button" tabindex="-1" data-act="check" title="Eingaben prüfen">✓</button></td></tr>`;
+     + hows((x,j)=>`<td class="impc" data-absc="${j}"></td>`)
+     + `${ph}${gapC}${gapR}</tr>`;
   h += `<tr class="r-calc pct"><th class="lbl free tight" colspan="3"><span class="fbox">%</span></th>${hows((x,j)=>`<td data-pct="${j}"></td>`)}${ph}${gapC}${gapR}</tr>`;
   h += `<tr class="r-calc"><th class="lbl free tight" colspan="3"><span class="fbox">Rang</span></th>${hows((x,j)=>`<td data-rank="${j}"></td>`)}${ph}${gapC}${gapR}</tr>`;
   h += '</tbody></table>';
@@ -611,25 +611,19 @@ function render(){
   layout();
   save();
 }
-/* Unten rechnet der Nutzer selbst: %/Rang folgen den eingetragenen Werten */
-function shownAbs(){
-  const n = S.hows.length, {abs} = compute();
-  if(mode==='eval') return abs;
-  return Array.from({length:n},(_,j)=>{ const v = S.imp && S.imp[j]; return (v===''||v==null) ? 0 : +v; });
-}
 function updateFooter(rel = S.rel){
   const n = S.hows.length;
   const auto = compute(rel).abs;
-  const vals = mode==='eval' ? auto : shownAbs();
+  const vals = auto;
   const total = vals.reduce((a,b)=>a+(b||0),0);
   const order = vals.map((a,j)=>j).sort((a,b)=>vals[b]-vals[a]);
   const rank = Array(n).fill(0); let r = 0;
   order.forEach((j,k)=>{ if(k===0 || vals[j]!==vals[order[k-1]]) r = k+1; rank[j] = vals[j]>0 ? r : 0; });
   S.hows.forEach((x,j)=>{
-    const inp = house.querySelector(`input.imp[data-abs="${j}"]`), cell = house.querySelector(`[data-absc="${j}"]`);
+    const cell = house.querySelector(`[data-absc="${j}"]`);
     const p = house.querySelector(`[data-pct="${j}"]`), rk = house.querySelector(`[data-rank="${j}"]`);
     if(cell){ cell.classList.toggle('top1', rank[j]===1 && vals[j]>0); }
-    if(inp && mode==='eval') inp.value = auto[j] || '';
+    if(cell) cell.textContent = vals[j] || '';
     if(!p) return;
     p.textContent = vals[j] ? (vals[j]/total*100).toLocaleString('de-DE',{maximumFractionDigits:1}) : '';
     rk.textContent = rank[j] || '';
