@@ -1,3 +1,4 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QFD Tool</title>
 <meta name="description" content="House of Quality intuitiv ausfüllen – WAS/WIE erweitern, Felder direkt in der Zelle belegen, Diagramm als Code weitergeben.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
@@ -74,6 +75,7 @@ input[type=text]:focus,textarea:focus,button:focus-visible{outline:2px solid var
 }
 .btn{height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .btn:hover{background:var(--surface2)}
+a.btn{text-decoration:none;color:inherit}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn.primary:hover{filter:brightness(1.08)}
 .btn.danger{color:var(--danger);border-color:var(--danger)}
@@ -402,6 +404,7 @@ dialog::backdrop{background:rgba(10,20,30,.45)}
   <div class="proj"><input aria-label="Projekt" type="text" id="title" placeholder="Projekt"></div>
   <button class="btn" id="btnMenu" type="button" aria-label="Menü">☰</button>
   <div class="actions">
+    <a class="btn" id="btnHome" href="https://svenniew.github.io/" target="_blank" rel="noopener" title="Alle Werkzeuge (neuer Tab)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5"/><path d="M4 6.5V13h3V9.5h2V13h3V6.5"/></svg>Werkzeuge</a>
     <button class="btn primary" id="btnCode" type="button">⌘ Code</button>
     <button class="btn" id="btnEval" type="button">Auswertung</button>
     <button class="btn" id="btnPrint" type="button">Drucken</button>
