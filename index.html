@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QFD Tool</title>
 <meta name="description" content="House of Quality intuitiv ausfüllen – WAS/WIE erweitern, Felder direkt in der Zelle belegen, Diagramm als Code weitergeben.">
@@ -469,7 +470,8 @@ dialog::backdrop{background:rgba(10,20,30,.45)}
   </form>
 </dialog>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="lib/qrcode.js"></script>
+<script>window.qrcode||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"><\/script>')</script>
 <script>
 (() => {
 const $ = s => document.querySelector(s);
